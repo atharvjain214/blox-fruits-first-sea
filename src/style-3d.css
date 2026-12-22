@@ -1,0 +1,5 @@
+/* 3D world canvas. It sits below the 2D overlay canvas (name tags, minimap, map). */
+#game3d {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; pointer-events: none;
+  background: #0b5a85;
+}
