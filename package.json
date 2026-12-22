@@ -14,7 +14,8 @@
   },
   "dependencies": {
     "@fontsource/lilita-one": "^5.1.0",
-    "@fontsource/nunito": "^5.1.0"
+    "@fontsource/nunito": "^5.1.0",
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "vite": "^6.0.0"

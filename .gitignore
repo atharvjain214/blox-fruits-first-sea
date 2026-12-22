@@ -5,3 +5,4 @@ dist
 *.local
 src/engine.js
 src/render.js
+src/render3d.js

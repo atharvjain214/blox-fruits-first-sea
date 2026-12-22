@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const partsDir = join(root, 'src', 'parts');
 
-for (const name of ['engine', 'render']) {
+for (const name of ['engine', 'render', 'render3d']) {
   const files = readdirSync(partsDir)
     .filter((f) => f.startsWith(`${name}-`) && f.endsWith('.js'))
     .sort((a, b) => parseInt(a.split('-')[1], 10) - parseInt(b.split('-')[1], 10));
