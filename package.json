@@ -5,7 +5,10 @@
   "type": "module",
   "description": "A fan-made browser action RPG inspired by the First Sea of Blox Fruits.",
   "scripts": {
+    "combine": "node scripts/combine.mjs",
+    "predev": "node scripts/combine.mjs",
     "dev": "vite --host 0.0.0.0 --port 3002",
+    "prebuild": "node scripts/combine.mjs",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0 --port 4173"
   },

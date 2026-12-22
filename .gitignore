@@ -3,3 +3,5 @@ dist
 .vite
 .DS_Store
 *.local
+src/engine.js
+src/render.js
