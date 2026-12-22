@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#071c2c" />
+    <meta name="description" content="Sail the First Sea, collect fruit powers, and defeat bosses in this fan-made browser adventure inspired by Blox Fruits." />
+    <title>Blox Fruits: First Sea — Fan-Made Web Adventure</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="Game world"></canvas>
+
+      <!-- In-game HUD -->
+      <div id="hud" class="hidden">
+        <div class="hud-left">
+          <div id="player-card" class="glass">
+            <div class="pc-top">
+              <div class="pc-level"><span class="pc-level-label">LV</span><b id="level-value">1</b></div>
+              <div class="pc-name-wrap">
+                <b id="player-name">Captain</b>
+                <span id="player-faction">Pirate</span>
+              </div>
+              <button id="stat-pill" class="stat-pill hidden" data-action="inventory" title="Spend stat points">+0 SP</button>
+            </div>
+            <div class="bar hp"><i id="hp-fill"></i><span id="hp-text">120 / 120</span></div>
+            <div class="bar energy"><i id="energy-fill"></i><span id="energy-text">100 / 100</span></div>
+            <div class="bar xp"><i id="xp-fill"></i><span id="xp-text">0 / 80 XP</span></div>
+            <div class="pc-bottom">
+              <span class="beli"><i class="coin"></i><b id="beli-value">300</b> Beli</span>
+              <span id="combat-tag" class="combat-tag">Out of combat</span>
+            </div>
+          </div>
+          <div id="quest-tracker" class="glass">
+            <div class="qt-head"><span>Quest Log</span><kbd>Q</kbd></div>
+            <div id="quest-tracker-body"></div>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="location-card" class="glass">
+            <div class="loc-compass">✦</div>
+            <div>
+              <b id="location-name">Pirate Starter</b>
+              <span id="location-sub">First Sea · Lv. 1–9</span>
+            </div>
+          </div>
+          <div id="boss-bar" class="hidden">
+            <div class="boss-top"><b id="boss-name">Boss</b><span id="boss-sub">Lv. 25</span></div>
+            <div class="boss-track"><i id="boss-fill"></i></div>
+          </div>
+          <div id="sailing-banner" class="hidden">Sailing · <b id="sail-island">Open sea</b></div>
+        </div>
+
+        <div class="hud-right">
+          <div id="top-actions">
+            <button class="hud-btn" data-action="map" title="World Map (M)"><span class="hb-icon">🗺</span><span>Map</span><kbd>M</kbd></button>
+            <button class="hud-btn" data-action="quests" title="Quests (Q)"><span class="hb-icon">📜</span><span>Quests</span><kbd>Q</kbd></button>
+            <button class="hud-btn" data-action="inventory" title="Captain (Tab)"><span class="hb-icon">🎒</span><span>Captain</span><kbd>Tab</kbd></button>
+            <button class="hud-btn icon-only" data-action="pause" title="Menu (Esc)"><span class="hb-icon">⚙</span></button>
+          </div>
+          <div id="minimap-wrap" class="glass">
+            <canvas id="minimap" width="180" height="128"></canvas>
+            <span class="mm-label">First Sea</span>
+          </div>
+        </div>
+
+        <div id="interact-prompt" class="hidden"><kbd>E</kbd><span id="interact-label">Talk</span></div>
+
+        <div id="hotbar-wrap">
+          <div id="hotbar">
+            <div class="style-tabs" id="style-tabs">
+              <button class="style-tab" data-style="combat"><kbd>1</kbd><span>Combat</span></button>
+              <button class="style-tab" data-style="sword"><kbd>2</kbd><span id="tab-sword">Cutlass</span></button>
+              <button class="style-tab" data-style="fruit"><kbd>3</kbd><span id="tab-fruit">No Fruit</span></button>
+            </div>
+            <div id="skills-row"></div>
+            <div class="hotbar-hint"><kbd>LMB</kbd> Attack <span>·</span> <kbd>Shift</kbd> Sprint <span>·</span> <kbd>F</kbd> Sail / Dock</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Touch controls -->
+      <div id="touch-controls" class="hidden">
+        <div id="joystick"><div id="joystick-knob"></div></div>
+        <div id="touch-buttons">
+          <button class="tbtn small" data-touch="interact">E<small>Talk</small></button>
+          <button class="tbtn small" data-touch="sail">⛵<small>Sail</small></button>
+          <button class="tbtn skill" data-touch="skill-3">V</button>
+          <button class="tbtn skill" data-touch="skill-2">C</button>
+          <button class="tbtn skill" data-touch="skill-1">X</button>
+          <button class="tbtn skill" data-touch="skill-0">Z</button>
+          <button class="tbtn attack" data-touch="basic">⚔<small>Attack</small></button>
+        </div>
+      </div>
+
+      <!-- Landing -->
+      <section id="landing" class="screen">
+        <div class="landing-shade"></div>
+        <nav class="landing-nav">
+          <div class="mini-brand"><span class="mb-mark">⚓</span> FIRST SEA <em>fan project</em></div>
+          <div class="nav-links">
+            <button class="nav-link" id="btn-howto-top">How to Play</button>
+            <a class="nav-link" href="https://github.com/atharvjain214/blox-fruits-first-sea" target="_blank" rel="noreferrer">GitHub ↗</a>
+          </div>
+        </nav>
+        <div class="landing-content">
+          <div class="hero">
+            <div class="hero-pill"><span class="pulse-dot"></span> FAN-MADE WEB ADVENTURE · SEA 1</div>
+            <h1 class="hero-logo">
+              <span class="logo-top">BLOX FRUITS</span>
+              <span class="logo-bottom">FIRST SEA</span>
+            </h1>
+            <p class="hero-tagline">Sail 14 islands. Awaken fruit powers. Topple 13 bosses.<br/> Forge your legend across the First Sea.</p>
+            <div class="hero-actions">
+              <button id="btn-continue" class="btn btn-primary btn-lg hidden"><span>▶</span> Continue Voyage</button>
+              <button id="btn-start" class="btn btn-primary btn-lg"><span>⚓</span> Set Sail</button>
+              <button id="btn-howto" class="btn btn-ghost btn-lg">How to Play</button>
+            </div>
+            <div id="save-summary" class="save-summary hidden"></div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-card"><b>14</b><span>Islands to discover</span></div>
+            <div class="feature-card"><b>13</b><span>Bosses to defeat</span></div>
+            <div class="feature-card"><b>8</b><span>Fruit powers</span></div>
+            <div class="feature-card"><b>7</b><span>Blades to master</span></div>
+          </div>
+        </div>
+        <footer class="landing-footer">
+          <span>Fan-made project. Not affiliated with or endorsed by GamerRobot or Roblox Corporation. All art is original and drawn in code.</span>
+        </footer>
+      </section>
+
+      <!-- Character creation -->
+      <section id="create-screen" class="screen hidden">
+        <div class="create-backdrop"></div>
+        <div class="create-card glass-strong">
+          <button class="close-x" id="create-close" aria-label="Back">✕</button>
+          <div class="eyebrow">NEW VOYAGE</div>
+          <h2>Create your captain</h2>
+          <p class="muted">Your choices are cosmetic. Pirates and Marines share the same adventure.</p>
+          <label class="field-label" for="captain-name">Captain name</label>
+          <input id="captain-name" class="text-input" maxlength="16" placeholder="Captain" autocomplete="off" value="Captain" />
+          <div class="field-label">Choose your flag</div>
+          <div class="faction-row">
+            <button class="faction-card selected" data-faction="piracy">
+              <span class="faction-flag pirate">☠</span>
+              <b>Pirate</b>
+              <small>Red sash. Free seas. A bounty on your head.</small>
+            </button>
+            <button class="faction-card" data-faction="marine">
+              <span class="faction-flag marine">⚓</span>
+              <b>Marine</b>
+              <small>White coat. Blue justice. Zero paperwork.</small>
+            </button>
+          </div>
+          <div class="create-note" id="overwrite-note">This starts a new save at Pirate Starter.</div>
+          <button id="btn-begin" class="btn btn-primary btn-lg btn-block">Begin Voyage <span>➜</span></button>
+        </div>
+      </section>
+
+      <div id="modal-root"></div>
+      <div id="toasts" aria-live="polite"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
