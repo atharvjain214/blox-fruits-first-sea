@@ -9,8 +9,8 @@ The game is hosted on Cloudflare Pages: <https://blox-fruits-first-sea.pages.dev
 ## What is in the game
 
 - **14 islands** of the First Sea, from Pirate Starter to Fountain City.
-- **25 enemy types** and **13 bosses**, including Gorilla King, The Saw, Saber Expert, Warden, Sky Warlord, Lightning God, Cyborg and Ice Admiral.
-- **Quests** from island quest givers, with XP and Beli rewards.
+- **28 enemy types** and **13 bosses**, including Gorilla King, The Saw, Saber Expert, Warden, Sky Warlord, Lightning God, Cyborg and Ice Admiral.
+- **40 quests** from island quest givers, with XP and Beli rewards.
 - **8 fruit powers**: Bomb, Flame, Rubber, Ice, Dark, Light, Magma and Quake. Each has four skills.
 - **7 swords** and **4 boats**.
 - Stats and levels (max level 700), shops, fruit stock that rotates over time, a world map with fast travel, sailing, loot drops, a boss respawn timer and auto-save in the browser.
